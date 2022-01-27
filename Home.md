@@ -447,10 +447,15 @@ opciones: anyuid,hostaccess,hostmount-anyuid,hostnetwork,node-exporter,nonroot,p
 oc adm policy add-scc-to-user $SCC.NAME system:serviceaccount:$projecto:$SA.NAME
 </pre>
 Agregar la nueva SA al deployment.
+
 spec:
+
   containers:
+
   -name: XXX
+
   serviceAccountName: $SA.NAME
+
 
 === Fuentes usadas ===
 https://itnext.io/guide-installing-an-okd-4-5-cluster-508a2631cbee <br />
