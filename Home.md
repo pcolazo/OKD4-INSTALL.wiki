@@ -408,12 +408,12 @@ spec:
         path: /etc/chrony.conf
   osImageURL: ""
 
-cat 99-masters-chrony-configuration.yaml
+cat 99-workers-chrony-configuration.yaml
 apiVersion: machineconfiguration.openshift.io/v1
 kind: MachineConfig
 metadata:
   labels:
-    machineconfiguration.openshift.io/role: master
+    machineconfiguration.openshift.io/role: worker
   name: 99-masters-chrony-configuration
 spec:
   config:
@@ -435,6 +435,20 @@ spec:
   osImageURL: ""
 
 </pre>
+
+#  Ejecutar pods con con privilegios elevados
+crear SA
+<pre>
+oc create serviceaccount $SA.NAME
+</pre>
+vinculo SA a un security context constraints
+opciones: anyuid,hostaccess,hostmount-anyuid,hostnetwork,node-exporter,nonroot,privileged,restricted
+<pre>
+oc adm policy add-scc-to-user $SCC.NAME system:serviceaccount:$projecto:$SA.NAME
+</pre>
+
+
+
 === Fuentes usadas ===
 https://itnext.io/guide-installing-an-okd-4-5-cluster-508a2631cbee <br />
 https://docs.okd.io/latest/installing/installing_vsphere/installing-vsphere-network-customizations.html#installation-vsphere-config-yaml_installing-vsphere-network-customizations
